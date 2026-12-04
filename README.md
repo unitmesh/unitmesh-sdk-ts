@@ -2,7 +2,7 @@
 
 OpenAPI 3.0-generated TypeScript definitions (`openapi-typescript`) + zero-dependency ESM client and constant-time HMAC-SHA256 webhook verifier for **UnitMesh**.
 
-> **Virtual Units Notice:** All balances represent non-redeemable virtual units anchored on **UnitMesh HTS** with zero real-world monetary value.
+> **Non-Cryptocurrency Notice:** UnitMesh is **NOT** a cryptocurrency, coin, or blockchain — it is open-source virtual accounting software. All balances represent closed-loop, non-redeemable virtual database units anchored on **UnitMesh HTS** with zero real-world monetary value.
 
 - **Docs:** https://unitmesh.github.io/sdks/ · https://unitmesh.github.io/unitmesh-sdk-ts/
 - **Unified API Hub:** https://unitmesh.github.io/api/

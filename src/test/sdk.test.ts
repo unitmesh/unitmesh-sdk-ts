@@ -81,7 +81,7 @@ describe('UnitMeshClient', () => {
             transactionType: 'TRANSFER',
             status: 'POSTED',
             amount: '100.00',
-            currencyCode: 'USD',
+            currencyCode: 'HTS',
             createdAt: '2026-12-04T07:00:00Z',
           },
           meta: { requestId: 'req-2' },
@@ -102,7 +102,7 @@ describe('UnitMeshClient', () => {
         fromAccountId: 'acc-1',
         toAccountNumber: 'UM1234567890',
         amount: '100.00',
-        currency: 'USD',
+        currency: 'HTS',
       },
       'idem-fixed-key'
     );
@@ -138,7 +138,7 @@ describe('UnitMeshClient', () => {
           fromAccountId: 'acc-1',
           toAccountNumber: 'UM1234567890',
           amount: '999999.00',
-          currency: 'USD',
+          currency: 'HTS',
         }),
       (err: unknown) =>
         err instanceof UnitMeshError &&

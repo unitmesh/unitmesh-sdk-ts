@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@unitmesh/sdk — Official TypeScript SDK Docs</title>
+  <link rel="stylesheet" href="https://unitmesh.github.io/styles.css" />
+</head>
+<body data-unitmesh-page="sdks">
+  <div id="unitmesh-header"></div>
+  <main class="container" style="padding:3rem 1.5rem 5rem;max-width:1040px;margin:0 auto;">
+    <div style="margin-bottom:1.5rem;">
+      <a href="https://unitmesh.github.io/sdks/">&larr; Back to Official SDKs</a> &bull;
+      <a href="https://unitmesh.github.io/api/">Unified API Hub</a> &bull;
+      <a href="https://github.com/unitmesh/unitmesh-sdk-ts">GitHub Repository</a>
+    </div>
+    <h1>@unitmesh/sdk — TypeScript SDK</h1>
+    <p style="opacity:.82;max-width:740px;">
+      Official TypeScript client for UnitMesh combining <code>openapi-typescript</code> code-generated schemas from Identity, Payment, and Platform OpenAPI 3.0.1 specs with a zero-dependency typed HTTP client and HMAC-SHA256 webhook verifier.
+    </p>
+    <h2>Install &amp; Codegen</h2>
+    <pre><code>npm install @unitmesh/sdk
+# Regenerate OpenAPI types from bundled specs:
+npm run codegen
+npm test</code></pre>
+    <h2>Example Usage (UnitMesh HTS)</h2>
+    <pre><code>import { UnitMeshClient, verifyWebhookSignature } from '@unitmesh/sdk';
+
+const client = new UnitMeshClient({
+  baseUrl: 'http://localhost:8080',
+  apiKey: process.env.UNITMESH_API_KEY,
+});
+
+const account = await client.createAccount('HTS', 'App Treasury');
+const tx = await client.transfer({
+  fromAccountId: account.id,
+  toAccountNumber: 'UM1234567890',
+  amount: '250.00',
+  currency: 'HTS',
+  description: 'UnitMesh HTS payout',
+});</code></pre>
+  </main>
+  <div id="unitmesh-footer"></div>
+  <script src="https://unitmesh.github.io/site-chrome.js"></script>
+</body>
+</html>

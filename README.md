@@ -1,6 +1,11 @@
 # @unitmesh/sdk — Official UnitMesh TypeScript SDK
 
-Zero-dependency TypeScript/ESM client and HMAC-SHA256 webhook verifier for the **UnitMesh** Global Virtual Banking & Open Payment Infrastructure.
+OpenAPI 3.0-generated TypeScript definitions (`openapi-typescript`) + zero-dependency ESM client and constant-time HMAC-SHA256 webhook verifier for **UnitMesh**.
+
+> **Virtual Units Notice:** All balances represent non-redeemable virtual units anchored on **UnitMesh HTS (Hỗ Trợ Số)** with zero real-world monetary value.
+
+- **Docs:** https://unitmesh.github.io/sdks/ · https://unitmesh.github.io/unitmesh-sdk-ts/
+- **Unified API Hub:** https://unitmesh.github.io/api/
 
 ## Installation
 
@@ -12,20 +17,28 @@ npm install @unitmesh/sdk
 
 ```ts
 import { UnitMeshClient, verifyWebhookSignature } from '@unitmesh/sdk';
+import type { PaymentOpenApi } from '@unitmesh/sdk';
 
 const client = new UnitMeshClient({
   baseUrl: 'http://localhost:8080',
   apiKey: process.env.UNITMESH_API_KEY, // Automatically exchanged for short-lived Project JWT
 });
 
-const account = await client.createAccount('USD', 'App Treasury');
+const account = await client.createAccount('HTS', 'App Treasury');
 const tx = await client.transfer({
   fromAccountId: account.id,
   toAccountNumber: 'UM1234567890',
   amount: '250.00', // Always decimal strings, never floats
-  currency: 'USD',
-  description: 'Reward payout',
+  currency: 'HTS',
+  description: 'Community reward in UnitMesh HTS',
 });
+```
+
+## Regenerating OpenAPI Types
+
+```bash
+npm run codegen
+npm test
 ```
 
 ## Webhook Signature Verification
@@ -38,11 +51,4 @@ const isValid = verifyWebhookSignature({
   eventId: req.headers['x-unitmesh-event-id'],
   secret: process.env.UNITMESH_WEBHOOK_SECRET!,
 });
-```
-
-## Development
-
-```bash
-npm install
-npm test
 ```
